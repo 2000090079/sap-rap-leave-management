@@ -1,0 +1,21 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Employee - Projection/Consumption View'
+@Metadata.allowExtensions: true
+define root view entity ZC_Employee
+  provider contract transactional_query
+  as projection on ZI_Employee
+{
+  key EmployeeId,
+      FirstName,
+      LastName,
+      Email,
+      Department,
+      HireDate,
+      CreatedBy,
+      CreatedAt,
+      LastChangedBy,
+      LastChangedAt,
+      LocalLastChangedAt,
+
+      _LeaveRequests : redirected to composition child ZC_LeaveRequest
+}

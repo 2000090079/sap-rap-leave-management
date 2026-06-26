@@ -1,0 +1,23 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Leave Request - Projection/Consumption View'
+@Metadata.allowExtensions: true
+define view entity ZC_LeaveRequest
+  provider contract transactional_query
+  as projection on ZI_LeaveRequest
+{
+  key LeaveId,
+      EmployeeId,
+      LeaveType,
+      StartDate,
+      EndDate,
+      TotalDays,
+      Status,
+      Remarks,
+      CreatedBy,
+      CreatedAt,
+      LastChangedBy,
+      LastChangedAt,
+      LocalLastChangedAt,
+
+      _Employee : redirected to parent ZC_Employee
+}

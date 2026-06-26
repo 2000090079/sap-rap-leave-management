@@ -1,0 +1,25 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Employee - BO Interface View'
+define root view entity ZI_Employee
+  as select from zempl_db
+  composition [0..*] of ZI_LeaveRequest as _LeaveRequests
+{
+  key employee_id           as EmployeeId,
+      first_name            as FirstName,
+      last_name             as LastName,
+      email                 as Email,
+      department            as Department,
+      hire_date             as HireDate,
+      @Semantics.user.createdBy: true
+      created_by            as CreatedBy,
+      @Semantics.systemDateTime.createdAt: true
+      created_at            as CreatedAt,
+      @Semantics.user.lastChangedBy: true
+      last_changed_by       as LastChangedBy,
+      @Semantics.systemDateTime.lastChangedAt: true
+      last_changed_at       as LastChangedAt,
+      @Semantics.systemDateTime.localInstanceLastChangedAt: true
+      local_last_changed_at as LocalLastChangedAt,
+
+      _LeaveRequests
+}

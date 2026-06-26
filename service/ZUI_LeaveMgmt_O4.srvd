@@ -1,0 +1,5 @@
+@EndUserText.label: 'Leave Management OData V4 Service Definition'
+define service ZUI_LeaveMgmt_O4 {
+  expose ZC_Employee    as Employee;
+  expose ZC_LeaveRequest as LeaveRequest;
+}

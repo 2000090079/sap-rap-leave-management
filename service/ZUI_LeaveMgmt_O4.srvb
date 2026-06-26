@@ -1,0 +1,6 @@
+@EndUserText.label: 'Leave Management OData V4 Service Binding'
+@Environment.systemFields.#all
+define service binding ZUI_LeaveMgmt_O4 {
+  service definition ZUI_LeaveMgmt_O4;
+  binding type odata v4 ui;
+}

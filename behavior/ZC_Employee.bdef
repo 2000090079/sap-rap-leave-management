@@ -1,0 +1,34 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_Employee alias Employee
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _LeaveRequests { create; with draft; }
+}
+
+define behavior for ZC_LeaveRequest alias LeaveRequest
+{
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+
+  use action ApproveLeave;
+  use action RejectLeave;
+
+  use association _Employee { with draft; }
+}

@@ -1,0 +1,81 @@
+managed implementation in class zbp_i_employee unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_Employee alias Employee
+persistent table zempl_db
+draft table zdraft_empl
+etag master LastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master ( global )
+{
+  field ( readonly )
+  EmployeeId,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed, readonly ) EmployeeId;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  association _LeaveRequests { create; with draft; }
+
+  determination SetDefaultStatus on modify { create; }
+
+  validation ValidateEmail on save { create; update; }
+
+  mapping for zempl_db corresponding
+    including undeclared;
+}
+
+define behavior for ZI_LeaveRequest alias LeaveRequest
+persistent table zleave_db
+draft table zdraft_leave
+etag master LastChangedAt
+lock dependent by _Employee
+authorization dependent by _Employee
+{
+  field ( readonly )
+  LeaveId,
+  EmployeeId,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed, readonly ) LeaveId;
+
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+
+  association _Employee { with draft; }
+
+  determination CalculateTotalDays on modify { field StartDate, EndDate; }
+  determination SetInitialStatus    on modify { create; }
+
+  validation ValidateDateRange  on save { create; update; }
+  validation ValidateLeaveType  on save { create; update; }
+
+  action ( features : instance ) ApproveLeave result [1] $self;
+  action ( features : instance ) RejectLeave  result [1] $self;
+
+  mapping for zleave_db corresponding
+    including undeclared;
+}

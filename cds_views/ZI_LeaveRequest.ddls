@@ -1,0 +1,28 @@
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Leave Request - BO Interface View'
+define view entity ZI_LeaveRequest
+  as select from zleave_db
+  association to parent ZI_Employee as _Employee
+    on $projection.EmployeeId = _Employee.EmployeeId
+{
+  key leave_id              as LeaveId,
+      employee_id           as EmployeeId,
+      leave_type            as LeaveType,
+      start_date            as StartDate,
+      end_date              as EndDate,
+      total_days            as TotalDays,
+      status                as Status,
+      remarks               as Remarks,
+      @Semantics.user.createdBy: true
+      created_by            as CreatedBy,
+      @Semantics.systemDateTime.createdAt: true
+      created_at            as CreatedAt,
+      @Semantics.user.lastChangedBy: true
+      last_changed_by       as LastChangedBy,
+      @Semantics.systemDateTime.lastChangedAt: true
+      last_changed_at       as LastChangedAt,
+      @Semantics.systemDateTime.localInstanceLastChangedAt: true
+      local_last_changed_at as LocalLastChangedAt,
+
+      _Employee
+}
